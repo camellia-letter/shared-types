@@ -4,6 +4,13 @@ export enum UserRole {
   ADMIN = 'ADMIN',
 }
 
+// User status enum
+export enum UserStatus {
+  PENDING = 'pending',
+  ACTIVE = 'active',
+  REJECTED = 'rejected',
+}
+
 // User types
 export interface User {
   id: string;
@@ -12,6 +19,12 @@ export interface User {
   emailVerified: Date | null;
   image: string | null;
   role: UserRole;
+  status: UserStatus;
+  approvedBy?: string | null;
+  approvedAt?: Date | null;
+  rejectedBy?: string | null;
+  rejectedAt?: Date | null;
+  rejectionReason?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
