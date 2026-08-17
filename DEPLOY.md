@@ -1,4 +1,4 @@
-# @camellia/shared-types 배포 가이드
+# @camellia-letter/shared-types 배포 가이드
 
 ## 📋 배포 준비
 
@@ -24,7 +24,7 @@ cp .npmrc.example .npmrc
 
 ```
 //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
-@camellia:registry=https://npm.pkg.github.com
+@camellia-letter:registry=https://npm.pkg.github.com
 ```
 
 `YOUR_GITHUB_TOKEN`을 실제 생성한 토큰으로 교체합니다.
@@ -63,7 +63,7 @@ npm publish
 ### 배포 확인
 
 1. GitHub 저장소 → **Packages** 탭
-2. `@camellia/shared-types` 패키지 확인
+2. `@camellia-letter/shared-types` 패키지 확인
 3. 버전 확인
 
 ---
@@ -76,7 +76,7 @@ npm publish
 
 ```
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-@camellia:registry=https://npm.pkg.github.com
+@camellia-letter:registry=https://npm.pkg.github.com
 ```
 
 환경변수를 사용하여 토큰을 주입합니다.
@@ -86,7 +86,7 @@ npm publish
 ```json
 {
   "dependencies": {
-    "@camellia/shared-types": "^0.1.0"
+    "@camellia-letter/shared-types": "^0.1.0"
   }
 }
 ```
@@ -166,7 +166,7 @@ jobs:
 ### 404 Package not found
 
 - `publishConfig.registry` 확인
-- 패키지 이름에 스코프(`@camellia/`) 포함 확인
+- 패키지 이름에 스코프(`@camellia-letter/`) 포함 확인
 - GitHub 저장소 접근 권한 확인
 
 ### You cannot publish over the previously published versions

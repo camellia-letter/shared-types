@@ -6,9 +6,9 @@ export enum UserRole {
 
 // User status enum
 export enum UserStatus {
-  PENDING = 'pending',
-  ACTIVE = 'active',
-  REJECTED = 'rejected',
+  PENDING = 'PENDING',
+  ACTIVE = 'ACTIVE',
+  REJECTED = 'REJECTED',
 }
 
 // User types
