@@ -20,16 +20,23 @@
 cp .npmrc.example .npmrc
 ```
 
-`.npmrc` 파일을 열어 토큰 입력:
+`.npmrc`는 토큰을 직접 담지 않고 환경변수를 참조합니다:
 
 ```
-//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
 @camellia-letter:registry=https://npm.pkg.github.com
 ```
 
-`YOUR_GITHUB_TOKEN`을 실제 생성한 토큰으로 교체합니다.
+토큰은 환경변수로 주입합니다:
 
-**⚠️ 중요**: `.npmrc` 파일은 `.gitignore`에 추가되어 있어 커밋되지 않습니다.
+```bash
+export NPM_TOKEN=ghp_xxxxxxxxxxxx   # 셸 세션에만 유지
+# 또는 명령 단위로: NPM_TOKEN=ghp_xxx npm publish
+```
+
+**⚠️ 토큰을 `.npmrc`에 직접 적지 마세요.** `.gitignore`에 있어 커밋은 되지
+않지만, 평문으로 디스크에 남고 실수로 출력·공유되기 쉽습니다.
+web·admin·api도 모두 `${NPM_TOKEN}` 방식을 사용합니다.
 
 ---
 
