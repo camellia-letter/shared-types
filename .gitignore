@@ -33,3 +33,7 @@ coverage/
 
 # NPM auth (contains secrets)
 .npmrc
+
+# 패키지 매니저는 npm으로 통일 (배포가 npm install)
+pnpm-lock.yaml
+yarn.lock
