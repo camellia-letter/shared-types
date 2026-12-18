@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
+          # 배포 job은 캐시 오염 위험을 피하려고 npm 캐시를 쓰지 않는다.
           registry-url: https://npm.pkg.github.com
           scope: '@camellia-letter'
 
