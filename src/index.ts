@@ -16,6 +16,9 @@ export * from './print-invitation';
 // RSVP types
 export * from './rsvp';
 
+// Design tokens
+export * from './tokens';
+
 // User types
 export * from './user';
 

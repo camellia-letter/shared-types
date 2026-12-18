@@ -1,6 +1,6 @@
 {
   "name": "@camellia-letter/shared-types",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -23,6 +23,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
     "clean": "rm -rf dist",
     "prepublishOnly": "npm run build"
   },

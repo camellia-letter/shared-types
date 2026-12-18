@@ -91,7 +91,7 @@ export interface PrintInvitationConfig {
   elements: PrintContentElements; // 포함 요소
 
   // 디자인 커스터마이징
-  customFontFamily?: string; // 폰트 (없으면 테마 폰트 사용)
+  customFontFamily?: string; // 폰트 (없으면 테마 폰트 사용). 인쇄에 쓰이는 값은 PRINT_CUSTOM_FONTS 참고
   customColors?: PrintCustomColors; // 색상 (없으면 테마 색상 사용)
   customFontSizes?: PrintCustomFontSizes; // 폰트 크기 (없으면 템플릿 기본값)
 
@@ -143,3 +143,15 @@ export const DEFAULT_PRINT_INVITATION_CONFIG: PrintInvitationConfig = {
   paperSize: 'A5',
   elements: DEFAULT_PRINT_CONTENT_ELEMENTS,
 };
+
+/**
+ * 인쇄 PDF에 커스텀 폰트로 쓸 수 있는 값(api 인쇄 폰트 디렉터리의 `.ttf` 파일 이름에서 확장자를 뺀 것).
+ * api는 `<값>.ttf` 파일을 찾아 쓰고, 목록에 없는 customFontFamily는 무시하고 테마 폰트로 인쇄한다.
+ * 저장된 예전 값이 있을 수 있어 스키마(customFontFamily)는 아직 string으로 둔다.
+ */
+export const PRINT_CUSTOM_FONTS = ['NanumMyeongjo-Bold'] as const;
+
+export type PrintCustomFont = (typeof PRINT_CUSTOM_FONTS)[number];
+
+export const isPrintCustomFont = (value: string | undefined): value is PrintCustomFont =>
+  PRINT_CUSTOM_FONTS.some((font) => font === value);

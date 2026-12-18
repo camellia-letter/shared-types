@@ -48,11 +48,14 @@ web, admin, api는 같은 청첩장 데이터를 주고받습니다. admin 편�
 | `user.ts` | `User`, `UserRole`(USER, ADMIN), `UserStatus`(PENDING, ACTIVE, REJECTED), `Session` |
 | `invitation.ts` | `Invitation`, `BlockType`(13종), `InvitationBlock`, 블록별 데이터 타입, `InvitationTheme`, `THEME_PRESETS` |
 | `guestbook.ts`, `rsvp.ts` | 방명록, 참석 응답과 생성, 수정 DTO |
-| `print-invitation.ts` | 실물 청첩장 PDF 설정 |
+| `print-invitation.ts` | 실물 청첩장 PDF 설정, 인쇄 커스텀 폰트 허용 목록 `PRINT_CUSTOM_FONTS` |
+| `tokens.ts` | 동백 브랜드 토큰 `CAMELLIA_SCALE`(10단계), `BRAND_COLORS`, `BRAND_RADIUS_PX`. web·admin Mantine theme가 가져다 쓴다 |
 | `error.ts`, `common.ts` | API 응답 형태, `ErrorCode`, 페이지네이션 |
 | `schemas/` | 위 타입에 맞춘 Zod 스키마 (`InvitationBlockSchema`, `CreateInvitationDtoSchema` 등) |
 
 타입만이 아니라 Zod 스키마도 함께 두어서, 같은 규칙으로 런타임 검증까지 할 수 있습니다.
+
+토큰과 폰트 목록은 타입이 아니라 런타임 값입니다. 기존 `DEFAULT_THEME`처럼 패키지 진입점(`@camellia-letter/shared-types`)에서 바로 가져옵니다. `npm test`는 빌드한 `dist`를 import해 색 대비(WCAG 4.5:1)와 export를 확인합니다.
 
 ## 받아 쓰는 방법
 
