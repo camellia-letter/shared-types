@@ -3,6 +3,7 @@
  */
 
 import { z } from 'zod';
+import { PRINT_CUSTOM_FONTS } from '../print-invitation';
 
 /**
  * QR 코드 위치 스키마
@@ -90,6 +91,11 @@ export const printCustomColorsSchema = z.object({
 });
 
 /**
+ * 커스텀 폰트 스키마 (PRINT_CUSTOM_FONTS 중 하나)
+ */
+export const printCustomFontSchema = z.enum(PRINT_CUSTOM_FONTS);
+
+/**
  * 커스텀 폰트 크기 스키마
  */
 export const printCustomFontSizesSchema = z.object({
@@ -107,7 +113,7 @@ export const printInvitationConfigSchema = z.object({
   template: printTemplateSchema,
   paperSize: paperSizeSchema,
   elements: printContentElementsSchema,
-  customFontFamily: z.string().optional(),
+  customFontFamily: printCustomFontSchema.optional(),
   customColors: printCustomColorsSchema.optional(),
   customFontSizes: printCustomFontSizesSchema.optional(),
   createdAt: z.string().datetime().optional(),
